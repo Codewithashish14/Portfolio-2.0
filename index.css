@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  --color-ink: #0f0b21;
+  --color-plum: #1a1438;
+  --color-saffron: #ffb224;
+  --color-rose: #ff4d8d;
+  --color-iris: #7c5cff;
+  --color-mist: #efeaff;
+}
+
+html { scroll-behavior: smooth; background: var(--color-ink); }
+body { font-family: var(--font-sans); color: var(--color-mist); overflow-x: hidden; }
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+::selection { background: var(--color-rose); color: white; }
+
+.glass { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(14px); }
+
+.grid-bg {
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at 50% 25%, #000 25%, transparent 75%);
+}
+
+.text-grad {
+  background: linear-gradient(90deg, #ffb224, #ff4d8d, #7c5cff, #ffb224);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine { to { background-position: 300% 0; } }
+@keyframes drift { 50% { transform: translate(60px, -40px) scale(1.18); } }
+.blob { animation: drift 16s ease-in-out infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 32s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes ping-soft { 75%, 100% { transform: scale(1.9); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .marquee, .text-grad { animation: none; }
+}
+
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin { to { --a: 360deg; } }
+.spin-border {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(rgba(18,13,42,.8), rgba(18,13,42,.8)) padding-box,
+    conic-gradient(from var(--a), transparent 0 55%, var(--accent) 80%, transparent 100%) border-box;
+  animation: spin 5s linear infinite;
+}
+.chip {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: box-shadow .3s, background .3s, color .3s;
+}
+.chip:hover { background: var(--accent); color: #0f0b21; box-shadow: 0 0 26px var(--accent); }
+@keyframes sweep { from { transform: translateX(-130%) skewX(-20deg); } to { transform: translateX(330%) skewX(-20deg); } }
+.sweep { position: absolute; inset: 0 auto 0 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); animation: sweep 3.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .spin-border, .sweep { animation: none; } }
+
+@keyframes orb { to { transform: rotate(360deg); } }
+.orbit { animation: orb var(--d, 30s) linear infinite; }
+@media (prefers-reduced-motion: reduce) { .orbit { animation: none; } }

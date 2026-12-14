@@ -1,0 +1,21 @@
+{
+  "name": "portfolio-2",
+  "version": "2.0.0",
+  "description": "Ashish Kumar Singh - Portfolio 2.0",
+  "scripts": {
+    "start": "parcel index.html",
+    "build": "parcel build index.html"
+  },
+  "author": "Ashish Kumar Singh",
+  "license": "ISC",
+  "devDependencies": { "parcel": "^2.16.4" },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "framer-motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.5.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "browserslist": ["last 2 versions"]
+}
