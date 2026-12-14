@@ -51,6 +51,10 @@ const score = (tokens, e) =>
 export const SUGGESTIONS = ["What are his skills?", "Tell me about AgriFather", "Why should we hire Ashish?", "How can I contact him?"];
 
 export const answer = (q) => {
+  const raw = q.toLowerCase();
+  if (/\b(who|what)('?s| is| are| r)\s+(you|u)\b|\byour name\b|\bwho (made|built|created) you\b|\bare (you|u) (a |an |the )?(bot|ai|real|human|robot|chatgpt|gpt|claude|ashish)\b/.test(raw))
+    return KB.find((e) => e.id === "identity").a();
+  if (/\bwhat can you\b|\bhow can you help\b|\bwhat do you (do|know)\b/.test(raw)) return KB.find((e) => e.id === "greet").a();
   const tokens = q.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean).map(stem);
   const ranked = KB.map((e) => ({ e, s: score(tokens, e) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
   if (!ranked.length) return "I can only answer questions about Ashish. Try asking about his skills, projects, experience, education, certifications or contact details.";

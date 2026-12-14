@@ -11,7 +11,7 @@ const Contact = () => (
     <Title>Let's build something</Title>
     <Reveal>
       <a href={GMAIL} target="_blank" rel="noopener noreferrer" className="group block">
-        <p className="font-display text-[clamp(1.8rem,6vw,4.5rem)] font-extrabold leading-tight break-all transition group-hover:text-saffron">
+        <p className="font-display text-[clamp(1.1rem,5.2vw,4.5rem)] font-extrabold leading-tight break-all transition group-hover:text-saffron">
           {me.email}
         </p>
       </a>

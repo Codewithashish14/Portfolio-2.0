@@ -8,7 +8,9 @@
   },
   "author": "Ashish Kumar Singh",
   "license": "ISC",
-  "devDependencies": { "parcel": "^2.16.4" },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.0",
     "framer-motion": "^12.0.0",
@@ -17,5 +19,10 @@
     "react-icons": "^5.5.0",
     "tailwindcss": "^4.1.0"
   },
-  "browserslist": ["last 2 versions"]
+  "browserslist": [
+    "last 2 versions"
+  ],
+  "overrides": {
+    "@lezer/lr": "1.4.2"
+  }
 }

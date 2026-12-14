@@ -4,7 +4,7 @@ export const CV_URL = new URL("../../Ashish_CV.pdf", import.meta.url).href;
 export const LINKEDIN = "https://linkedin.com/in/ashish-kumar-singh-796861378";
 export const LEETCODE = "https://leetcode.com/u/ashishsingh5579";
 export const GMAIL = "https://mail.google.com/mail/?view=cm&fs=1&to=ashishsingh5579@gmail.com";
-export const OLD_PORTFOLIO = "https://ashish14.vercel.app";
+export const PORTFOLIO = "https://ashish-portfolio-v2-flax.vercel.app";
 
 export const me = {
   name: "Ashish Kumar Singh",

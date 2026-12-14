@@ -23,7 +23,7 @@ const Typing = () => {
 
 // The memorable moment: each letter springs up from below, with a shimmering gradient fill
 const Letters = ({ text, start }) => (
-  <span className="block overflow-hidden pb-2">
+  <span className="block overflow-hidden whitespace-nowrap pb-2">
     {[...text].map((c, i) => (
       <motion.span
         key={i} className="text-grad inline-block"
@@ -43,9 +43,9 @@ const stats = [
 ];
 
 const Hero = () => (
-  <section id="top" className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 pb-16 pt-32">
+  <section id="top" className="relative mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-6 pb-16 pt-28 md:pt-32">
     <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
-      <div>
+      <div style={{ containerType: "inline-size" }}>
         <motion.div
           initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
           className="glass mb-8 inline-flex items-center gap-3 rounded-full px-4 py-2 text-sm text-white/80"
@@ -58,12 +58,12 @@ const Hero = () => (
         </motion.div>
 
         <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 }} className="mb-2 text-xl text-white/60 md:text-2xl">Hi, I'm</motion.p>
-        <h1 className="text-[clamp(3rem,9vw,7rem)] font-extrabold leading-[0.95] tracking-tight">
+        <h1 style={{ fontSize: "clamp(2.2rem, 14cqw, 7rem)" }} className="font-extrabold leading-[0.95] tracking-tight">
           <Letters text="Ashish" start={0.2} />
           <Letters text="Kumar Singh" start={0.5} />
         </h1>
 
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="mt-6 h-9 text-xl font-medium md:text-2xl">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="mt-6 min-h-9 text-xl font-medium md:text-2xl">
           <Typing />
         </motion.p>
         <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6 }} className="mt-4 max-w-xl text-lg leading-relaxed text-white/70">
@@ -89,7 +89,7 @@ const Hero = () => (
       <Orbit />
     </div>
 
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1 }} className="mt-16 flex flex-wrap gap-x-14 gap-y-6">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1 }} className="mt-12 flex flex-wrap gap-x-8 gap-y-6 md:mt-16 md:gap-x-14">
       {stats.map((s) => (
         <div key={s.label}>
           <div className="font-display text-4xl font-extrabold md:text-5xl"><Count to={s.to} suffix={s.suffix} /></div>

@@ -15,24 +15,26 @@ const ChatBot = () => {
   const [msgs, setMsgs] = useState([{ r: "bot", t: answer("hello") }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [thinking, setThinking] = useState(false);
   const end = useRef(null);
 
-  useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, busy]);
+  useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, thinking]);
 
   const send = (q) => {
     q = q.trim();
     if (!q || busy) return;
-    setInput(""); setBusy(true);
+    setInput(""); setBusy(true); setThinking(true);
     setMsgs((m) => [...m, { r: "user", t: q }]);
     const full = answer(q);
     setTimeout(() => {
-      setBusy(false);
-      setMsgs((m) => [...m, { r: "bot", t: "" }]);
+      setThinking(false);
+      const id = "b" + Date.now();
+      setMsgs((m) => [...m, { r: "bot", t: "", id }]);
       let i = 0;
-      const id = setInterval(() => {
+      const timer = setInterval(() => {
         i += 3;
-        setMsgs((m) => { const c = [...m]; c[c.length - 1] = { r: "bot", t: full.slice(0, i) }; return c; });
-        if (i >= full.length) clearInterval(id);
+        setMsgs((m) => m.map((x) => (x.id === id ? { ...x, t: full.slice(0, i) } : x)));
+        if (i >= full.length) { clearInterval(timer); setBusy(false); }
       }, 16);
     }, 650);
   };
@@ -54,7 +56,7 @@ const ChatBot = () => {
           <motion.div
             initial={{ opacity: 0, y: 40, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 40, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 200, damping: 20 }} style={{ transformOrigin: "bottom right" }}
-            className="glass fixed bottom-24 right-4 z-[90] flex h-[34rem] max-h-[75vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl bg-ink/90 shadow-2xl sm:right-6 sm:w-96"
+            className="glass fixed bottom-24 right-4 z-[90] flex h-[34rem] max-h-[75dvh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl bg-ink/90 shadow-2xl sm:right-6 sm:w-96"
           >
             <div className="border-b border-white/10 bg-gradient-to-r from-saffron/20 to-rose/20 px-5 py-4">
               <p className="font-display text-lg font-bold">Ashish's AI assistant</p>
@@ -66,7 +68,7 @@ const ChatBot = () => {
                   <p className={`max-w-[85%] whitespace-pre-line break-words rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.r === "user" ? "rounded-br-sm bg-saffron text-ink" : "rounded-bl-sm bg-white/10"}`}>{linkify(m.t)}</p>
                 </motion.div>
               ))}
-              {busy && (
+              {thinking && (
                 <div className="flex w-fit gap-1 rounded-2xl bg-white/10 px-4 py-3">
                   {[0, 1, 2].map((d) => <motion.i key={d} className="h-2 w-2 rounded-full bg-white/60" animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.7, delay: d * 0.15 }} />)}
                 </div>
@@ -80,7 +82,7 @@ const ChatBot = () => {
               <input
                 value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send(input)}
                 placeholder="Ask about Ashish..."
-                className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-2.5 text-sm outline-none placeholder:text-white/40 focus:ring-2 focus:ring-saffron"
+                className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-2.5 text-base outline-none sm:text-sm placeholder:text-white/40 focus:ring-2 focus:ring-saffron"
               />
               <button onClick={() => send(input)} className="flex h-10 w-10 items-center justify-center rounded-full bg-saffron text-ink" aria-label="Send"><FiSend /></button>
             </div>
